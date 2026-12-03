@@ -35,7 +35,7 @@
 
 ## 安装与更新
 
-正式版本在 [GitHub Releases](https://github.com/SANXUN588/Sanxun-Crypto-Toolbox/releases) 提供。请下载版本附件中以 `windows-portable.exe` 结尾的主程序。若列表为空，说明首个公开版本尚待发布，离线示例仍可直接使用。GitHub 自动生成的 Source code 压缩包包含说明、截图和示例。
+正式版本在 [GitHub Releases](https://github.com/SANXUN588/Sanxun-Crypto-Toolbox/releases) 提供。请下载版本附件中以 `windows-portable.exe` 结尾的主程序。GitHub 自动生成的 Source code 压缩包包含说明、截图和示例。
 
 1. Windows x64 电脑需要 Microsoft Edge WebView2 Runtime。将下载的 EXE 放在本地文件夹，双击即可运行。
 2. 部分功能需要配套的 `知识库.sxpool`、`标准库.sxpool` 或 `素材库.sxpool`。按该版本发布说明取得相应文件，与 EXE 放在同一目录。缺库时，软件会提示哪些功能受影响。
