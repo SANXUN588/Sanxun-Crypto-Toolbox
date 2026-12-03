@@ -1,0 +1,78 @@
+/* All operation feedback shares this surface; feature classes only identify the entry. */
+:root .app-notice.app-notice {
+  --notice-tone: var(--notice-info);
+  --notice-inset: var(--notice-margin-inline);
+  box-sizing: border-box;
+  position: static;
+  inset: auto;
+  transform: none;
+  display: grid;
+  grid-template-columns: var(--notice-icon-size) minmax(0, 1fr);
+  align-items: start;
+  justify-self: start;
+  gap: var(--notice-gap);
+  inline-size: fit-content;
+  min-inline-size: 0;
+  max-inline-size: calc(100% - 2 * var(--notice-inset));
+  min-height: 0;
+  margin-block: var(--notice-margin-block);
+  margin-inline: var(--notice-inset);
+  padding: var(--notice-padding);
+  border: 1px solid color-mix(in srgb, var(--notice-tone) 25%, var(--border));
+  border-radius: var(--notice-radius);
+  background: color-mix(in srgb, var(--notice-tone) 6%, var(--surface));
+  color: var(--notice-tone);
+  box-shadow: none;
+  font: 400 var(--notice-font-size)/var(--notice-line-height) var(--font-ui);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  user-select: text;
+}
+:root .app-notice.app-notice[data-embedded] {
+  --notice-inset: 0px;
+  margin-block: 0;
+}
+:root .app-notice.app-notice[data-full-width] { inline-size: 100%; }
+:root .app-notice.app-notice[data-tone="success"] { --notice-tone: var(--success); }
+:root .app-notice.app-notice[data-tone="error"] { --notice-tone: var(--danger); }
+:root .app-notice.app-notice[data-tone="warning"] { --notice-tone: var(--notice-info); }
+
+:root .app-notice.app-notice > .app-notice-icon {
+  inline-size: var(--notice-icon-size);
+  block-size: var(--notice-icon-size);
+  margin-block-start: max(0px, calc((1lh - var(--notice-icon-size)) / 2));
+  color: inherit;
+}
+:root .app-notice-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--notice-gap);
+  min-inline-size: 0;
+}
+:root .app-notice-content {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  color: inherit;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+:root .app-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--notice-gap);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+:root .app-notice-content > p { margin: 0; font: inherit; color: inherit; }
+:root .app-notice-content > p + p { margin-top: 4px; }
+:root .app-notice .app-notice-message {
+  min-inline-size: 0; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none;
+  color: var(--notice-info); font: inherit; overflow-wrap: anywhere;
+}
+:root .app-notice .app-notice-message + .app-notice-message { margin-top: 4px; }
+:root .app-notice .app-notice-message[data-tone="error"] { color: var(--danger); }
+:root .app-notice .app-notice-message[data-tone="success"] { color: var(--success); }
+:root .app-notice-message > p { margin: 0; font: inherit; color: inherit; }

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>证书字段示例 · 三旬的密码学工具箱</title>
+  <link rel="stylesheet" href="notices.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f6fb; --surface: #fff; --text: #20243a; --muted: #545b71;
+      --border: #e2e3ee; --accent: #5266b6; --notice-info: #3659b8;
+      --font-ui: "Segoe UI", "Microsoft YaHei", sans-serif;
+      --notice-icon-size: 14px; --notice-font-size: 14px; --notice-line-height: 1.5;
+      --notice-margin-inline: 0px; --notice-margin-block: 12px; --notice-gap: 6px;
+      --notice-padding: 5px 10px; --notice-radius: 6px;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #11131f; --surface: #191c2b; --text: #eef0fa; --muted: #b2b8cd;
+      --border: #373c53; --accent: #adbcff; --notice-info: #9bbaff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font-ui); }
+    main { max-width: 720px; padding: 0 20px; margin: clamp(24px, 8vh, 82px) auto; }
+    header { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; }
+    header strong { font-size: 18px; }
+    button { font: inherit; color: var(--accent); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 7px; padding: 5px 14px; cursor: pointer; }
+    button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    article { margin-top: 20px; padding: clamp(18px, 4vw, 36px); border: 1px solid var(--border);
+      border-radius: 12px; background: var(--surface); }
+    h1 { margin: 0; font-size: clamp(24px, 4vw, 32px); }
+    p { margin: 4px 0 16px; color: var(--muted); }
+    details { margin-top: 24px; border-block: 1px solid var(--border); }
+    summary { cursor: pointer; color: var(--accent); padding: 12px 0; }
+    dl { margin: 0 0 18px; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; }
+    dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <strong>三旬的密码学工具箱</strong>
+      <button type="button" id="theme" aria-pressed="false">深色主题</button>
+    </header>
+    <article>
+      <h1>证书字段预览</h1>
+      <p>查看证书主体、签发者和序列号的显示方式。</p>
+      <div class="app-notice" data-tone="info" role="status">
+        <svg class="app-notice-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-9v1"/>
+        </svg>
+        <div class="app-notice-body"><div class="app-notice-content">示例数据 · 尚未执行证书验证</div></div>
+      </div>
+      <details>
+        <summary>查看示例字段</summary>
+        <dl><dt>主体</dt><dd>CN=demo.example</dd><dt>签发者</dt><dd>CN=演示 CA</dd><dt>序列号</dt><dd>01 23 45 67</dd></dl>
+      </details>
+    </article>
+  </main>
+  <script>
+    const theme = document.getElementById('theme');
+    function setTheme(dark) {
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      theme.setAttribute('aria-pressed', String(dark));
+    }
+    setTheme(window.matchMedia('(prefers-color-scheme: dark)').matches);
+    theme.addEventListener('click', () => setTheme(theme.getAttribute('aria-pressed') !== 'true'));
+  </script>
+</body>
+</html>
