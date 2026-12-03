@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>证书字段示例 · 三旬的密码学工具箱</title>
+  <title>界面示例 · 三旬的密码学工具箱</title>
   <link rel="stylesheet" href="notices.css">
   <style>
     :root {
@@ -22,20 +22,29 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font-ui); }
-    main { max-width: 720px; padding: 0 20px; margin: clamp(24px, 8vh, 82px) auto; }
+    main { max-width: 1020px; padding: 0 22px; margin: clamp(24px, 6vh, 54px) auto; }
     header { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; }
     header strong { font-size: 18px; }
     button { font: inherit; color: var(--accent); background: var(--surface); border: 1px solid var(--border);
       border-radius: 7px; padding: 5px 14px; cursor: pointer; }
     button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    article { margin-top: 20px; padding: clamp(18px, 4vw, 36px); border: 1px solid var(--border);
+    .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    article { padding: clamp(18px, 3vw, 28px); border: 1px solid var(--border);
       border-radius: 12px; background: var(--surface); }
-    h1 { margin: 0; font-size: clamp(24px, 4vw, 32px); }
+    h1 { margin: 27px 0 18px; font-size: clamp(25px, 4vw, 34px); }
+    h2 { margin: 0; font-size: 21px; }
     p { margin: 4px 0 16px; color: var(--muted); }
     details { margin-top: 24px; border-block: 1px solid var(--border); }
     summary { cursor: pointer; color: var(--accent); padding: 12px 0; }
     dl { margin: 0 0 18px; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; }
     dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+    label { display: block; margin-bottom: 4px; font-weight: 600; }
+    input { width: 100%; font: inherit; color: inherit; background: var(--bg); padding: 8px 10px;
+      border: 1px solid var(--border); border-radius: 6px; }
+    input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .values { margin-top: 16px; grid-template-columns: minmax(72px, auto) 1fr; }
+    output { font-family: Consolas, monospace; }
+    @media (max-width: 740px) { .panels { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -44,8 +53,21 @@
       <strong>三旬的密码学工具箱</strong>
       <button type="button" id="theme" aria-pressed="false">深色主题</button>
     </header>
+    <h1>界面示例</h1>
+    <div class="panels">
     <article>
-      <h1>证书字段预览</h1>
+      <h2>文本编码对照</h2>
+      <p>输入文字，查看同一组 UTF-8 字节的两种写法。</p>
+      <label for="sample-text">输入文本</label>
+      <input id="sample-text" type="text" maxlength="120" value="ABC" autocomplete="off" spellcheck="false">
+      <dl class="values">
+        <dt>十六进制</dt><dd><output for="sample-text" id="hex"></output></dd>
+        <dt>Base64</dt><dd><output for="sample-text" id="base64"></output></dd>
+        <dt>字节数</dt><dd><output for="sample-text" id="count"></output></dd>
+      </dl>
+    </article>
+    <article>
+      <h2>证书字段预览</h2>
       <p>查看证书主体、签发者和序列号的显示方式。</p>
       <div class="app-notice" data-tone="info" role="status">
         <svg class="app-notice-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -58,6 +80,7 @@
         <dl><dt>主体</dt><dd>CN=demo.example</dd><dt>签发者</dt><dd>CN=演示 CA</dd><dt>序列号</dt><dd>01 23 45 67</dd></dl>
       </details>
     </article>
+    </div>
   </main>
   <script>
     const theme = document.getElementById('theme');
@@ -67,6 +90,16 @@
     }
     setTheme(window.matchMedia('(prefers-color-scheme: dark)').matches);
     theme.addEventListener('click', () => setTheme(theme.getAttribute('aria-pressed') !== 'true'));
+    const input = document.getElementById('sample-text');
+    function showEncoding() {
+      const bytes = new TextEncoder().encode(input.value);
+      const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, '0').toUpperCase());
+      document.getElementById('hex').value = hex.join(' ');
+      document.getElementById('base64').value = btoa(String.fromCharCode(...bytes));
+      document.getElementById('count').value = String(bytes.length);
+    }
+    input.addEventListener('input', showEncoding);
+    showEncoding();
   </script>
 </body>
 </html>
