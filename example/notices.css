@@ -39,10 +39,26 @@
 :root .app-notice.app-notice[data-tone="error"] { --notice-tone: var(--danger); }
 :root .app-notice.app-notice[data-tone="warning"] { --notice-tone: var(--notice-info); }
 
+:root .app-notice.app-notice[data-prominent] {
+  --notice-icon-size: var(--result-notice-icon-size);
+  gap: var(--result-notice-gap);
+  padding: var(--result-notice-padding);
+  border-color: color-mix(in srgb, var(--notice-tone) 45%, var(--border));
+  border-inline-start: 3px solid var(--notice-tone);
+  background: color-mix(in srgb, var(--notice-tone) 9%, var(--surface));
+  color: color-mix(in srgb, var(--notice-tone) 84%, var(--text));
+  font-size: var(--font-size-body);
+  font-weight: 700;
+}
+
+:root .app-notice.app-notice:has(> .app-notice-body > .app-notice-content > details:first-child > summary.app-disclosure-summary) {
+  --notice-first-line-height: max(1lh, var(--disclosure-size));
+}
+
 :root .app-notice.app-notice > .app-notice-icon {
   inline-size: var(--notice-icon-size);
   block-size: var(--notice-icon-size);
-  margin-block-start: max(0px, calc((1lh - var(--notice-icon-size)) / 2));
+  margin-block-start: max(0px, calc((var(--notice-first-line-height, 1lh) - var(--notice-icon-size)) / 2));
   color: inherit;
 }
 :root .app-notice-body {
@@ -68,6 +84,12 @@
 }
 :root .app-notice-content > p { margin: 0; font: inherit; color: inherit; }
 :root .app-notice-content > p + p { margin-top: 4px; }
+:root .app-notice[data-prominent] .app-notice-content > p {
+  margin-block-start: 3px;
+  color: var(--text);
+  font-size: var(--font-size-meta);
+  font-weight: 400;
+}
 :root .app-notice .app-notice-message {
   min-inline-size: 0; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none;
   color: var(--notice-info); font: inherit; overflow-wrap: anywhere;

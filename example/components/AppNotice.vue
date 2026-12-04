@@ -5,13 +5,14 @@ const props = withDefaults(defineProps<{
   tone?: 'info' | 'success' | 'warning' | 'error'
   embedded?: boolean
   fullWidth?: boolean
+  prominent?: boolean
   group?: string
 }>(), { tone: 'info' })
 const urgent = computed(() => props.tone === 'error')
 </script>
 
 <template>
-  <div class="app-notice" :data-tone="tone" :data-embedded="embedded || undefined" :data-full-width="fullWidth || undefined" :role="urgent ? 'alert' : 'status'" :aria-live="urgent ? 'assertive' : 'polite'" aria-atomic="true">
+  <div class="app-notice" :data-tone="tone" :data-embedded="embedded || undefined" :data-full-width="fullWidth || undefined" :data-prominent="prominent || undefined" :role="urgent ? 'alert' : 'status'" :aria-live="urgent ? 'assertive' : 'polite'" aria-atomic="true">
     <svg class="app-notice-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
       <circle cx="10" cy="10" r="8" />
       <path v-if="tone === 'success'" d="m6 10 2.5 2.5L14 7" />
