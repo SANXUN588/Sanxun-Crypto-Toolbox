@@ -39,18 +39,6 @@
 :root .app-notice.app-notice[data-tone="error"] { --notice-tone: var(--danger); }
 :root .app-notice.app-notice[data-tone="warning"] { --notice-tone: var(--notice-info); }
 
-:root .app-notice.app-notice[data-prominent] {
-  --notice-icon-size: var(--result-notice-icon-size);
-  gap: var(--result-notice-gap);
-  padding: var(--result-notice-padding);
-  border-color: color-mix(in srgb, var(--notice-tone) 45%, var(--border));
-  border-inline-start: 3px solid var(--notice-tone);
-  background: color-mix(in srgb, var(--notice-tone) 9%, var(--surface));
-  color: color-mix(in srgb, var(--notice-tone) 84%, var(--text));
-  font-size: var(--font-size-body);
-  font-weight: 700;
-}
-
 :root .app-notice.app-notice:has(> .app-notice-body > .app-notice-content > details:first-child > summary.app-disclosure-summary) {
   --notice-first-line-height: max(1lh, var(--disclosure-size));
 }
@@ -64,7 +52,7 @@
 :root .app-notice-body {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-start;
   gap: var(--notice-gap);
   min-inline-size: 0;
 }
@@ -81,6 +69,13 @@
   gap: var(--notice-gap);
   min-inline-size: 0;
   max-inline-size: 100%;
+}
+:root .app-notice-actions .app-action {
+  box-sizing: border-box;
+  height: auto;
+  min-height: var(--control-height-inline);
+  padding-block: 0;
+  line-height: var(--notice-line-height);
 }
 :root .app-notice-content > p { margin: 0; font: inherit; color: inherit; }
 :root .app-notice-content > p + p { margin-top: 4px; }
