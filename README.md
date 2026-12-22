@@ -2,6 +2,8 @@
 
 当前版本 **v1.1.9**
 
+**12.22 更新**　升级界面视觉与交互体验，引入全局玻璃效果，重新设计起始页。
+
 面向商用密码应用安全性评估能力验证备考、实验与教学的 Windows 桌面工具。可以在同一工具箱里整理题目数据、解析证书和协议报文、执行密码运算，再按字段、计算步骤或原始材料复核结果。业务数据在本机处理。
 
 **[下载 Windows x64 免安装版](https://github.com/SANXUN588/Sanxun-Crypto-Toolbox/releases/latest)** · [查看历次更新](https://github.com/SANXUN588/Sanxun-Crypto-Toolbox/releases) · [查看界面示例](#界面示例)
